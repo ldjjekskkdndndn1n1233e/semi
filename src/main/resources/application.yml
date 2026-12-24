@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: semi
+  datasource:
+    url: jdbc:oracle:thin:@115.90.212.18:10000/XEPDB1
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+    username: QWER1234
+    password: qwer5678
+
+
+
+
+server:
+  port: 8000
+
+mybatis:
+   configuration:
+      jdbc-type-for-null: NULL
+      map-underscore-to-camel-case: TRUE
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+     
+      springdoc:
+      swagger-ui:
+      tags-sorter: alpha
