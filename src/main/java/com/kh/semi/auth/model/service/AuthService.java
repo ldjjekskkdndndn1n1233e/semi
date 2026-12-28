@@ -26,7 +26,7 @@ import lombok.extern.slf4j.Slf4j;
 public class AuthService {
 
 	private final AuthenticationManager authenticationManager;
-	private final TokenService tokenService;
+	//private final TokenService tokenService;
 	
 	/*
 	public LoginResponseDto login(@Valid LoginRequestDto lrd) {
