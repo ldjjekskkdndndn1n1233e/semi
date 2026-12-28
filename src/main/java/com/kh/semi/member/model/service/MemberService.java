@@ -70,11 +70,10 @@ public class MemberService {
 		
 		
 		
-		
-		
-		
-		
-	}
+		}
+	//public void aaa() {
+		//insertMember(null);
+	//}
 	
 
 	
