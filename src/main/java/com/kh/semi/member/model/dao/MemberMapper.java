@@ -10,7 +10,7 @@ import com.kh.semi.member.model.vo.Member;
 @Mapper
 
 public interface MemberMapper {
-	@Insert("INSERT INTO SEMI_MEMBER(MEMBER_ID, MEMBER_PWD, MEMBER_NAME) VLAUES(#{memberId}, #{memberPwd}, #{memberName}")
+	@Insert("INSERT INTO SEMI_MEMBER(MEMBER_ID, MEMBER_PWD, MEMBER_NAME) VALUES(#{memberId}, #{memberPwd}, #{memberName})")
 	int insertMember(Member m);
 	@Select("SELECT COUNT(*) FROM SEMI_MEMBER WHERE MEMBER_ID = #{memberId} AND STATUS = 'N'")
 	int countByMemberId(String memberId);

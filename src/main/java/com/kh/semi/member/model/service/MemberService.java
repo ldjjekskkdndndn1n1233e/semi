@@ -49,10 +49,22 @@ public class MemberService {
 		Member m = Member.create(member.getMemberID(),
 				passwordEncoder.encode(member.getMemberPwd()),
 				member.getMemberName());
+		/*
+		 * 일                      어디서                      이유
+		 * ------------------------------------------------------------------------------
+		 * 아이디 중복 검사            service                   DB를 다녀봐야 알수있음
+		 * ------------------------------------------------------------------------------
+		 * 비밀번호 암호화             service         PasswordEncorder는 스프링 빈이라member가 가질수 없음
+		 * -----------------------------------------------------------------------------------
+		 * 새회원은 ROLE_USER         Domain      자기값으로만 정해지는 규칙
+		 * -----------------------------------------------------------------------------------
+		 * 
+		 * 
+		 */
 		
 		int result = memberMapper.insertMember(m);
 		
-		if(result <1) {
+		if(result <1 ) {
 			throw new FailInsertMemberException("일부로 낸 예외");
 		}
 		

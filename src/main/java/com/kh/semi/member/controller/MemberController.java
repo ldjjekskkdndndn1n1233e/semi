@@ -2,13 +2,13 @@ package com.kh.semi.member.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kh.semi.member.model.dto.MemberDto;
 import com.kh.semi.member.model.service.MemberService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,14 +17,13 @@ import lombok.extern.slf4j.Slf4j;
 @RestController
 @RequestMapping("/api/members")
 @RequiredArgsConstructor
-
 public class MemberController {
 	private final MemberService memberService;
 	
 	@PostMapping
-	public ResponseEntity<Void> insertMember(@Valid @RequestBody MemberDto member){
+	public ResponseEntity<Void> insertMember(@Valid @RequestBody MemberDto memberDto){
 		log.info("{}",memberService.getClass());
-		memberService.insertMember(member);
+		memberService.insertMember(memberDto);
 		return ResponseEntity.status(201).build();
 	}
 	/*
